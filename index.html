@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamPredictor AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="description" content="AI-powered email spam detection.">
+</head>
+<body>
+    <div class="blob-shape blob-1"></div>
+    <div class="blob-shape blob-2"></div>
+    
+    <div class="container glass-panel">
+        <header>
+            <h1>SpamPredictor <span>AI</span></h1>
+            <p>Paste the content of an email below to analyze its legitimacy.</p>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <textarea id="emailInput" placeholder="Hello! You've just won a million dollars..."></textarea>
+            </div>
+            
+            <button id="predictBtn" class="btn-primary">
+                <span class="btn-text">Analyze Email</span>
+                <div class="spinner hidden" id="spinner"></div>
+            </button>
+
+            <div id="resultCard" class="result-card hidden">
+                <div class="icon" id="resultIcon"></div>
+                <h2 id="resultTitle">Prediction Result</h2>
+                <p id="resultDesc">Confidence is high.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
